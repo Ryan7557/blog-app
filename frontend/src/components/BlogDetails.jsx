@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import api from '../utils/api';
+import Skeleton from './Skeleton';
 
 const BlogDetails = () => {
     const { id } = useParams();
@@ -38,7 +39,7 @@ const BlogDetails = () => {
         }
     };
 
-    if (loading) return <div className="text-center py-20">Loading...</div>;
+    if (loading) return <Skeleton variant="details" />;
     if (error) return <div className="text-center py-20 text-red-500">{error}</div>;
     if (!post) return <div className="text-center py-20">Post not found</div>;
 
